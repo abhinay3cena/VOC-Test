@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- lang-nav -->
-[简体中文](../../README.md)　　[繁體中文](./README_zh-TW.md)　　English　　[日本語](./README_ja.md)　　[한국어](./README_ko.md)　　[Español](./README_es.md)　　[Français](./README_fr.md)　　[Русский](./README_ru.md)
+[繁體中文](./README_zh-TW.md)　　English　　[日本語](./README_ja.md)　　[한국어](./README_ko.md)　　[Español](./README_es.md)　　[Français](./README_fr.md)　　[Русский](./README_ru.md)
 <!-- lang-nav -->
 
 <p><img src="images/hero.png" alt="RVC Fabric" width="860"></p>
