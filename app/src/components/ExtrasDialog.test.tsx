@@ -6,9 +6,9 @@ const bridge = vi.hoisted(() => ({ start: vi.fn(), invoke: vi.fn() }));
 vi.mock("@tauri-apps/api/core", () => ({ invoke: bridge.invoke }));
 vi.mock("../lib/downloadModels", () => ({ getAssetsStatus: async () => ({ engine_core_ready: false, engine_core_size_bytes: 2097152 }) }));
 vi.mock("../lib/extraJobs", () => ({ useExtraJobs: () => ({ jobs: [], busyKeys: {}, coreBusy: false, progByKey: {}, coreProg: null, msg: "", generation: 0 }), startExtraDownload: bridge.start, startEngineCoreDownload: vi.fn(), cancelExtraDownload: vi.fn(), cancelEngineCoreDownload: vi.fn() }));
-vi.mock("../i18n", () => ({ useI18n: () => ({ locale: "en-US" }) }));
 vi.mock("./ui", () => ({ Btn: ({ children, onClick, disabled }: { children: import("react").ReactNode; onClick?: () => void; disabled?: boolean }) => createElement("button", { onClick, disabled }, children), Warn: ({ children }: { children: import("react").ReactNode }) => createElement("div", null, children) }));
 import { NoticeProvider } from "trm-ui";
+import { I18nProvider } from "../i18n";
 import { ExtrasPanel } from "./ExtrasDialog";
 it("shows optional models and allows downloading before the core is installed", async () => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
@@ -16,7 +16,7 @@ it("shows optional models and allows downloading before the core is installed", 
   const host = document.createElement("div");
   const root = createRoot(host);
   try {
-    await act(async () => root.render(createElement(NoticeProvider, null, createElement(ExtrasPanel, { filter: "separate" }))));
+    await act(async () => root.render(createElement(I18nProvider, null, createElement(NoticeProvider, null, createElement(ExtrasPanel, { filter: "separate" })))));
     expect(host.textContent).toContain("Separation model");
     expect(host.textContent).toContain("Download size: 2 MB");
     expect(host.textContent).not.toContain("720 MB");
@@ -36,7 +36,7 @@ it("opens the real-time category when the catalog has real-time models", async (
   const host = document.createElement("div");
   const root = createRoot(host);
   try {
-    await act(async () => root.render(createElement(NoticeProvider, null, createElement(ExtrasPanel, { filter: "realtime" }))));
+    await act(async () => root.render(createElement(I18nProvider, null, createElement(NoticeProvider, null, createElement(ExtrasPanel, { filter: "realtime" })))));
     expect(host.textContent).toContain("Real-time");
     expect(host.textContent).not.toContain("Separation model");
     expect(host.textContent).toContain("My voice only");
@@ -50,7 +50,7 @@ it("places an ungrouped voice isolation model under real-time", async () => {
   const host = document.createElement("div");
   const root = createRoot(host);
   try {
-    await act(async () => root.render(createElement(NoticeProvider, null, createElement(ExtrasPanel, { filter: "realtime" }))));
+    await act(async () => root.render(createElement(I18nProvider, null, createElement(NoticeProvider, null, createElement(ExtrasPanel, { filter: "realtime" })))));
     expect(host.textContent).toContain("My voice only");
   } finally { await act(async () => root.unmount()); }
 });
@@ -60,7 +60,7 @@ it("explains an empty real-time category", async () => {
   const host = document.createElement("div");
   const root = createRoot(host);
   try {
-    await act(async () => root.render(createElement(NoticeProvider, null, createElement(ExtrasPanel, { filter: "realtime" }))));
+    await act(async () => root.render(createElement(I18nProvider, null, createElement(NoticeProvider, null, createElement(ExtrasPanel, { filter: "realtime" })))));
     expect(host.textContent).toContain("No real-time processing models available right now.");
   } finally { await act(async () => root.unmount()); }
 });
