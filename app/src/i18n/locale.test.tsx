@@ -144,4 +144,28 @@ describe("setLocale 语言包加载语义", () => {
     await tick();
     expect(ctx.locale).toBe("ja-JP");
   });
+
+  it("uses English by default for a fresh installation", async () => {
+    tauri.invoke.mockImplementation(async (cmd: string) => {
+      if (cmd === "config_get") {
+        return { ui_locale_picked: false, ui_locale: "zh-CN" };
+      }
+      return {};
+    });
+
+    let freshLocale: LocaleCode | undefined;
+    function FreshInstallProbe() {
+      freshLocale = useI18n().locale;
+      return null;
+    }
+
+    const m = mount(
+      <I18nProvider>
+        <FreshInstallProbe />
+      </I18nProvider>,
+    );
+    mounts.push(m);
+    await tick();
+    expect(freshLocale).toBe("en-US");
+  });
 });

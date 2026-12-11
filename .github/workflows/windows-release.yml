@@ -1,6 +1,12 @@
 name: Build RVC Fabric
 
 on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       prepare_release:
@@ -22,6 +28,7 @@ env:
 
 jobs:
   security:
+    if: github.event_name == 'workflow_dispatch' && inputs.prepare_release
     name: Check model and release authentication
     runs-on: windows-2025
     timeout-minutes: ${{ fromJSON(vars.SECURITY_CHECK_TIMEOUT_MINUTES || '15') }}

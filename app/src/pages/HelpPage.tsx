@@ -83,7 +83,7 @@ function DonateNote() {
 
 /**
  * FAQ / route tables must call t() at use time — module-level t() freezes
- * zh-CN because locale packs load after first import (DEFAULT_LOCALE).
+ * English because locale packs load after first import (DEFAULT_LOCALE).
  */
 function buildFaq(): { q: string; hint: string; a: string }[] {
   // 顺序按新手实际撞上的先后排，不按写进来的先后。第一次接线时会卡的排在最前，

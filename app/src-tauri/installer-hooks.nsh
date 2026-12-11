@@ -46,7 +46,7 @@ Var MoveReport
     ; CP_USASCII=20127，WC_NO_BEST_FIT_CHARS=0x400。替换过字符则路径含非 ASCII。
     System::Call 'kernel32::WideCharToMultiByte(i 20127, i 1024, w "$INSTDIR", i -1, i 0, i 0, i 0, *i .R1) i .R0'
     IntCmp $R1 0 skip_nonascii_pop
-    MessageBox MB_YESNO|MB_ICONEXCLAMATION "安装路径里有中文或其他非英文字符。$\r$\n$\r$\n音色检索等功能在这种路径下无法使用。$\r$\n请改到纯英文路径，例如 D:\RVCFabric。$\r$\n$\r$\n仍要安装到这里吗？" IDYES skip_nonascii_pop
+    MessageBox MB_YESNO|MB_ICONEXCLAMATION "The install path contains non-English characters.$\r$\n$\r$\nVoice index search and some other features may not work in this path.$\r$\nChoose a path containing only English characters, such as D:\RVCFabric.$\r$\n$\r$\nDo you want to install here anyway?" IDYES skip_nonascii_pop
     Abort
     skip_nonascii_pop:
     Pop $R1
@@ -104,7 +104,7 @@ Var MoveReport
   StrCmp $MoveOld "" skip_move
   StrCmp $MoveOld $INSTDIR skip_move
   IfFileExists "$MoveOld\User_Data\*.*" 0 skip_move
-  MessageBox MB_YESNO|MB_ICONQUESTION "RVC Fabric 原来安装在：$\r$\n$MoveOld$\r$\n$\r$\n是否把音色、设置和已下载的组件搬到新位置？$\r$\n$INSTDIR$\r$\n$\r$\n选「否」将在新位置全新安装，原位置保持不变。" IDNO skip_move
+  MessageBox MB_YESNO|MB_ICONQUESTION "RVC Fabric was previously installed at:$\r$\n$MoveOld$\r$\n$\r$\nMove voices, settings, and downloaded components to the new location?$\r$\n$INSTDIR$\r$\n$\r$\nChoose No to install a fresh copy at the new location and leave the old installation unchanged." IDNO skip_move
   !insertmacro CheckIfAppIsRunning "${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
   ; 原目录里的引擎进程还占着 Runtime 文件；匹配完整目录边界，不碰同名前缀目录。
   !insertmacro StopInstallDirProcesses "$MoveOld"
@@ -112,7 +112,7 @@ Var MoveReport
   InitPluginsDir
   File "/oname=$PLUGINSDIR\move-install.exe" "${MAINBINARYSRCPATH}"
   StrCpy $MoveReport "$PLUGINSDIR\move-report.txt"
-  DetailPrint "正在搬移音色、设置和已下载的组件，可能需要几分钟…"
+  DetailPrint "Moving voices, settings, and downloaded components. This may take a few minutes..."
   ClearErrors
   ExecWait '"$PLUGINSDIR\move-install.exe" --move-install "$MoveOld" "$INSTDIR" "$MoveReport"' $MoveCode
   IfErrors move_failed
@@ -127,7 +127,7 @@ Var MoveReport
     FileReadUTF16LE $R4 $R3
     FileClose $R4
     move_report_done:
-    MessageBox MB_OK|MB_ICONEXCLAMATION "搬移没有完成：$\r$\n$R3$\r$\n$\r$\n原位置的软件和数据都没有改动，本次安装已取消。"
+    MessageBox MB_OK|MB_ICONEXCLAMATION "The move could not be completed:$\r$\n$R3$\r$\n$\r$\nThe original installation and data were not changed. Setup has been canceled."
     Abort
   move_ok:
   ; 原位置剩下的程序文件交给原来的卸载程序删。它会顺带删掉快捷方式和开机自启，
@@ -176,13 +176,13 @@ Var MoveReport
   ; 两种路径都要提到 VB-Cable：它是系统驱动，这里卸不掉。
   StrCmp $DeleteAppDataCheckboxState 1 uninst_force_delete_data
   IfSilent skip_uninst_prompt
-    MessageBox MB_YESNO|MB_ICONQUESTION "是否保留用户数据（音色、设置、日志）和已下载的组件？$\r$\n$\r$\n选「是」将保留，下次安装后可继续使用，不用重新下载。$\r$\n选「否」将全部删除。$\r$\n$\r$\n注意：VB-Cable 虚拟声卡是系统驱动，需要到 Windows「应用和功能」中单独卸载 VB-Audio Virtual Cable。本程序不会卸载它。" IDYES skip_uninst_prompt
+    MessageBox MB_YESNO|MB_ICONQUESTION "Keep user data (voices, settings, and logs) and downloaded components?$\r$\n$\r$\nChoose Yes to keep them for your next installation, so you will not need to download them again.$\r$\nChoose No to delete them.$\r$\n$\r$\nNote: VB-Cable is a system driver. Uninstall VB-Audio Virtual Cable separately in Windows Apps & features. This program does not uninstall it." IDYES skip_uninst_prompt
     StrCpy $KeepUserData 0
     Goto skip_uninst_prompt
   uninst_force_delete_data:
     StrCpy $KeepUserData 0
     IfSilent skip_uninst_prompt
-    MessageBox MB_OK|MB_ICONINFORMATION "注意：VB-Cable 虚拟声卡是系统驱动，需要到 Windows「应用和功能」中单独卸载 VB-Audio Virtual Cable。本程序不会卸载它。"
+    MessageBox MB_OK|MB_ICONINFORMATION "Note: VB-Cable is a system driver. Uninstall VB-Audio Virtual Cable separately in Windows Apps & features. This program does not uninstall it."
   skip_uninst_prompt:
 
   ; 停掉安装目录里的进程，否则 Runtime\pythonw.exe 还攥着 DLL，后面 RMDir 会剩半截。

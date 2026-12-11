@@ -20,7 +20,7 @@ export const LOCALES: { id: LocaleCode; labelKey: string }[] = [
   { id: "ru-RU", labelKey: "locale.ru-RU" },
 ];
 
-export const DEFAULT_LOCALE: LocaleCode = "zh-CN";
+export const DEFAULT_LOCALE: LocaleCode = "en-US";
 
 export function isLocaleCode(v: unknown): v is LocaleCode {
   return (

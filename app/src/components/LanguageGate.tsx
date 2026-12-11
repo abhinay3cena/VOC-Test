@@ -4,6 +4,7 @@ import { Btn } from "./ui";
 import {
   LOCALES,
   detectSystemLocale,
+  DEFAULT_LOCALE,
   useI18n,
   type LocaleCode,
 } from "../i18n";
@@ -17,17 +18,17 @@ type Props = {
 /**
  * 首次启动：选界面语言。
  *
- * 默认预选系统语言；确认后写入 ui_locale + ui_locale_picked，之后不再出现。
+ * 默认预选英语；确认后写入 ui_locale + ui_locale_picked，之后不再出现。
  * 排在 Runtime 补全之前，这样补全窗本身也是用户选的语言。
  */
 export function LanguageGate({ open, onDone }: Props) {
   const { t, locale, setLocale } = useI18n();
   const system = useMemo(() => detectSystemLocale(), []);
-  const [choice, setChoice] = useState<LocaleCode>(locale || system);
+  const [choice, setChoice] = useState<LocaleCode>(locale || DEFAULT_LOCALE);
 
   useEffect(() => {
-    if (open) setChoice(locale || system);
-  }, [open, locale, system]);
+    if (open) setChoice(locale || DEFAULT_LOCALE);
+  }, [open, locale]);
 
   if (!open) return <Modal open={false} />;
 

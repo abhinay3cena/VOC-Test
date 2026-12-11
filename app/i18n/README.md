@@ -6,7 +6,8 @@ Shipped with the app (`shell-i18n/locales` in the installer). Shared by React UI
 
 | Code | File |
 |------|------|
-| zh-CN | `locales/zh-CN.json` (default) |
+| en-US | `locales/en-US.json` (default and fallback) |
+| zh-CN | `locales/zh-CN.json` |
 | zh-TW | `locales/zh-TW.json` |
 | en-US | `locales/en-US.json` |
 | ja-JP | `locales/ja-JP.json` |

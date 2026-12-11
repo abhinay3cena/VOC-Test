@@ -54,15 +54,10 @@
         "silent": true
       },
       "wix": {
-        "language": "zh-CN"
+        "language": "en-US"
       },
       "nsis": {
-        "languages": [
-          "SimpChinese"
-        ],
-        "customLanguageFiles": {
-          "SimpChinese": "nsis-languages/SimpChinese.nsh"
-        },
+        "languages": ["English"],
         "displayLanguageSelector": false,
         "installMode": "currentUser",
         "installerIcon": "../../assets/brand/app.ico",

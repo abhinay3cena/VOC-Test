@@ -210,7 +210,7 @@ pub fn defaults() -> Map<String, Value> {
     // UI language (React + Rust tray/errors). Engine logs may stay Chinese.
     // ui_locale_picked 不进 defaults：老配置缺该键时不能被默认 false 盖成「未选过」，
     // 否则老用户升级后会再弹一次语言引导。新装在 read() 里文件不存在时再写 false。
-    m.insert("ui_locale".into(), json!("zh-CN"));
+    m.insert("ui_locale".into(), json!("en-US"));
     // The active managed Runtime variant is separate from engine settings.
     // It lives in the existing app_config so upgrades do not need another
     // state file beside User_Data.
@@ -1344,6 +1344,11 @@ mod tests {
         // -1 才是「自动」。写成 0 的话所有单卡用户会被静默钉在 0 号卡上，
         // 表面看不出区别，出问题时也查不到。
         assert_eq!(defaults()["main_gpu"], json!(-1));
+    }
+
+    #[test]
+    fn ui_locale_defaults_to_english() {
+        assert_eq!(defaults()["ui_locale"], json!("en-US"));
     }
 
     #[test]

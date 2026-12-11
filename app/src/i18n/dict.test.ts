@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { interpolate, lookup, packOf } from "./dict";
+import { ensurePack, interpolate, lookup, packOf } from "./dict";
 import zh from "../../i18n/locales/zh-CN.json";
 
 /** 语言包的取值与插值 —— i18n 的地基，坏了整屏都是 s.xxx 字面量。 */
@@ -14,7 +14,8 @@ describe("lookup", () => {
     expect(lookup({} as never, "nope")).toBeUndefined();
   });
 
-  it("finds hash keys inside the shipped zh-CN pack", () => {
+  it("loads hash keys from the zh-CN pack", async () => {
+    await ensurePack("zh-CN");
     const pack = packOf("zh-CN") as unknown as Record<string, unknown>;
     expect(pack).toBe(zh as never);
   });

@@ -101,18 +101,18 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       try {
         const cfg = await invoke<Record<string, unknown>>("config_get");
         const picked = cfg.ui_locale_picked;
-        // 未确认过语言（新装）：按系统语言预选，引导里可再改。
+        // 未确认过语言（新装）：默认英语，用户可在引导中选择其他语言。
         // 已确认或老配置（无 ui_locale_picked 键）：用配置里的 ui_locale。
         if (picked === false) {
-          code = detectSystemLocale();
+          code = DEFAULT_LOCALE;
         } else if (isLocaleCode(cfg.ui_locale)) {
           code = cfg.ui_locale;
         } else {
-          code = detectSystemLocale();
+          code = DEFAULT_LOCALE;
         }
       } catch {
-        /* browser preview — follow system */
-        code = detectSystemLocale();
+        /* browser preview — use the product's English default */
+        code = DEFAULT_LOCALE;
       }
 
       // The Rust shell also formats engine/runtime responses. Synchronize it
@@ -124,12 +124,11 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         /* browser preview — the React pack is still usable */
       }
 
-      // 先备好当前语言与回退再放行：语言包按需加载（D-02），不 await 的话
-      // 非中文用户会先看一屏回退中文再跳变成本地语言。
+      // Load the selected pack before releasing the UI to avoid a fallback-language flash.
       try {
         await ensurePack(code);
       } catch {
-        /* 包加载失败就回退中文，不阻塞启动 */
+        /* English is already bundled as the fallback; do not block startup. */
       }
 
       if (alive) {
