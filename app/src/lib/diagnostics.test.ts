@@ -1,11 +1,12 @@
 
 import { beforeEach, expect, it, vi } from "vitest";
 import { setTLocale, t } from "../i18n/t";
+import { ensurePack } from "../i18n/dict";
 import { actionsFor, contentFor, diagnosticOf, diagnosticPayload, errorWithTitle, legacyDiagnostic } from "./diagnostics";
 import { invoke, invokeFor } from "./invoke";
 const bridge = vi.hoisted(() => ({ invoke: vi.fn() }));
 vi.mock("@tauri-apps/api/core", () => ({ invoke: bridge.invoke }));
-beforeEach(() => { setTLocale("zh-CN"); bridge.invoke.mockReset(); });
+beforeEach(async () => { await ensurePack("zh-CN"); setTLocale("zh-CN"); bridge.invoke.mockReset(); });
 it("keeps raw legacy evidence out of the primary copy and omits unknown cause", () => {
   const raw = "train.py exited 1\nValueError: unknown failure";
   const content = contentFor(raw, "training");

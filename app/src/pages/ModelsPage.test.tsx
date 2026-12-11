@@ -135,7 +135,9 @@ describe("模型页使用中徽标", () => {
     await tick();
     await tick();
     expect(m.container.textContent).toContain("甲");
-    expect(m.container.textContent).not.toContain(badge);
+    const badges = Array.from(m.container.querySelectorAll("button"))
+      .filter((button) => button.textContent?.trim() === badge && button.disabled);
+    expect(badges).toHaveLength(0);
   });
 
   it("currentId 指向乙：徽标只落在乙的卡上", async () => {

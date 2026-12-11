@@ -11,11 +11,11 @@ import { extraModelLabel } from "./extraModels";
 
 describe("extraModelLabel", () => {
   it("C8 验收五项：用途名 + 变体标识", () => {
-    expect(extraModelLabel("3_HP-Vocal-UVR.pth")).toBe("人声提取（HP3）");
-    expect(extraModelLabel("4_HP-Vocal-UVR.pth")).toBe("人声提取（HP4）");
-    expect(extraModelLabel("UVR-De-Echo-Normal.pth")).toBe("去回声（标准）");
-    expect(extraModelLabel("UVR-De-Echo-Aggressive.pth")).toBe("去回声（强力）");
-    expect(extraModelLabel("UVR-DeEcho-DeReverb.pth")).toBe("去回声与混响");
+    expect(extraModelLabel("3_HP-Vocal-UVR.pth")).toBe("Vocal extraction (HP3)");
+    expect(extraModelLabel("4_HP-Vocal-UVR.pth")).toBe("Vocal extraction (HP4)");
+    expect(extraModelLabel("UVR-De-Echo-Normal.pth")).toBe("De-echo (standard)");
+    expect(extraModelLabel("UVR-De-Echo-Aggressive.pth")).toBe("De-echo (aggressive)");
+    expect(extraModelLabel("UVR-DeEcho-DeReverb.pth")).toBe("De-echo & de-reverb");
   });
 
   it("旧拼写别名归一到同一名字", () => {
@@ -38,8 +38,8 @@ describe("extraModelLabel", () => {
   });
 
   it("单文件包直接用用途名", () => {
-    expect(extraModelLabel("UVR-DeNoise.pth")).toBe("降噪");
-    expect(extraModelLabel("UVR-DeNoise-Lite.pth")).toBe("降噪（轻量）");
+    expect(extraModelLabel("UVR-DeNoise.pth")).toBe("Denoise");
+    expect(extraModelLabel("UVR-DeNoise-Lite.pth")).toBe("Denoise (lite)");
   });
 
   it("未知本地模型保留原名，不出现翻译键", () => {

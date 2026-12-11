@@ -6,7 +6,7 @@ const bridge = vi.hoisted(() => ({ start: vi.fn(), invoke: vi.fn() }));
 vi.mock("@tauri-apps/api/core", () => ({ invoke: bridge.invoke }));
 vi.mock("../lib/downloadModels", () => ({ getAssetsStatus: async () => ({ engine_core_ready: false, engine_core_size_bytes: 2097152 }) }));
 vi.mock("../lib/extraJobs", () => ({ useExtraJobs: () => ({ jobs: [], busyKeys: {}, coreBusy: false, progByKey: {}, coreProg: null, msg: "", generation: 0 }), startExtraDownload: bridge.start, startEngineCoreDownload: vi.fn(), cancelExtraDownload: vi.fn(), cancelEngineCoreDownload: vi.fn() }));
-vi.mock("../i18n", () => ({ useI18n: () => ({ locale: "zh-CN" }) }));
+vi.mock("../i18n", () => ({ useI18n: () => ({ locale: "en-US" }) }));
 vi.mock("./ui", () => ({ Btn: ({ children, onClick, disabled }: { children: import("react").ReactNode; onClick?: () => void; disabled?: boolean }) => createElement("button", { onClick, disabled }, children), Warn: ({ children }: { children: import("react").ReactNode }) => createElement("div", null, children) }));
 import { NoticeProvider } from "trm-ui";
 import { ExtrasPanel } from "./ExtrasDialog";
@@ -18,9 +18,9 @@ it("shows optional models and allows downloading before the core is installed", 
   try {
     await act(async () => root.render(createElement(NoticeProvider, null, createElement(ExtrasPanel, { filter: "separate" }))));
     expect(host.textContent).toContain("Separation model");
-    expect(host.textContent).toContain("下载大小：2 MB");
+    expect(host.textContent).toContain("Download size: 2 MB");
     expect(host.textContent).not.toContain("720 MB");
-    const download = [...host.querySelectorAll("button")].find(button => button.textContent === "下载");
+    const download = [...host.querySelectorAll("button")].find(button => button.textContent === "Download");
     expect(download).toBeTruthy();
     expect(download!.disabled).toBe(false);
     await act(async () => download!.click());
@@ -37,9 +37,9 @@ it("opens the real-time category when the catalog has real-time models", async (
   const root = createRoot(host);
   try {
     await act(async () => root.render(createElement(NoticeProvider, null, createElement(ExtrasPanel, { filter: "realtime" }))));
-    expect(host.textContent).toContain("实时变声");
+    expect(host.textContent).toContain("Real-time");
     expect(host.textContent).not.toContain("Separation model");
-    expect(host.textContent).toContain("仅本人声音");
+    expect(host.textContent).toContain("My voice only");
   } finally { await act(async () => root.unmount()); }
 });
 it("places an ungrouped voice isolation model under real-time", async () => {
@@ -51,7 +51,7 @@ it("places an ungrouped voice isolation model under real-time", async () => {
   const root = createRoot(host);
   try {
     await act(async () => root.render(createElement(NoticeProvider, null, createElement(ExtrasPanel, { filter: "realtime" }))));
-    expect(host.textContent).toContain("仅本人声音");
+    expect(host.textContent).toContain("My voice only");
   } finally { await act(async () => root.unmount()); }
 });
 it("explains an empty real-time category", async () => {
@@ -61,6 +61,6 @@ it("explains an empty real-time category", async () => {
   const root = createRoot(host);
   try {
     await act(async () => root.render(createElement(NoticeProvider, null, createElement(ExtrasPanel, { filter: "realtime" }))));
-    expect(host.textContent).toContain("暂时没有可下载的实时处理模型。");
+    expect(host.textContent).toContain("No real-time processing models available right now.");
   } finally { await act(async () => root.unmount()); }
 });

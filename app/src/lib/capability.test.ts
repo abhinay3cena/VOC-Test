@@ -18,7 +18,7 @@ describe("capabilityLines", () => {
     expect(lines[0]).toContain("i5-9400");
     expect(lines[0]).toContain("16");
     expect(lines[0]).toContain("RTX 3060");
-    expect(lines[lines.length - 1]).toContain("实测");
+    expect(lines[lines.length - 1]).toContain("performance");
     expect(lines.length).toBe(2); // 检测行 + 待实测行，无额外警告
   });
 
@@ -30,14 +30,14 @@ describe("capabilityLines", () => {
     expect(lines.some((l) => l.includes("NVIDIA") && l.includes("CPU"))).toBe(
       true,
     );
-    expect(lines[lines.length - 1]).toContain("实测");
+    expect(lines[lines.length - 1]).toContain("performance");
   });
 
   it("no gpu at all falls back to the cpu wording", () => {
     const lines = capabilityLines({ ...base, gpus: [], nvidia_gpus: [] }, "amd");
     expect(lines.some((l) => l.includes("CPU"))).toBe(true);
     // 选 amd 包但没显卡：先「需要显卡」警告，不跳过。
-    expect(lines.some((l) => l.includes("显卡"))).toBe(true);
+    expect(lines.some((l) => l.includes("GPU"))).toBe(true);
   });
 
   it("unknown hardware is reported as unknown, never invented", () => {
@@ -45,7 +45,7 @@ describe("capabilityLines", () => {
       { cpu_name: "", memory_gb: 0, gpus: [], nvidia_gpus: [] },
       "nvidia",
     );
-    expect(lines[0]).toContain("未知");
+    expect(lines[0]).toContain("unknown");
     expect(lines[0]).not.toMatch(/\d+(\.\d+)?\s*GB/);
   });
 });

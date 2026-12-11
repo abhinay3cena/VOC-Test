@@ -67,7 +67,7 @@ describe("音频库页面", () => {
     expect(lost).toBeDefined();
     act(() => lost!.click());
     const preview = Array.from(mounted.container.querySelectorAll("button"))
-      .find((button) => button.getAttribute("aria-label") === "试听选区");
+      .find((button) => ["试听选区", "Preview selection"].includes(button.getAttribute("aria-label") || ""));
     expect(preview?.disabled).toBe(true);
     expect(shell.invoke.mock.calls.some(([cmd]) => cmd === "ensure_engine")).toBe(false);
   });
